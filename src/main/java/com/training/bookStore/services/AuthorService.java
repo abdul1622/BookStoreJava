@@ -3,10 +3,9 @@ package com.training.bookStore.services;
 import com.training.bookStore.dtos.APIResponse;
 import com.training.bookStore.dtos.AuthorRequest;
 import com.training.bookStore.dtos.AuthorResponse;
-import com.training.bookStore.dtos.BookResponse;
 import com.training.bookStore.models.Author;
-import com.training.bookStore.models.Book;
 import com.training.bookStore.repos.AuthorRepo;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -72,7 +71,7 @@ public class AuthorService {
                 .id(author.getId())
                 .name(author.getName())
                 .age(author.getAge())
-                .build();;
+                .build();
         return new APIResponse<>(authorResponse, "Author retrieved successfully");
     }
 }

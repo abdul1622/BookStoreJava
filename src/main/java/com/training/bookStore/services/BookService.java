@@ -1,18 +1,19 @@
 package com.training.bookStore.services;
 
 import com.training.bookStore.dtos.APIResponse;
-import com.training.bookStore.dtos.AuthorResponse;
 import com.training.bookStore.dtos.BookRequest;
 import com.training.bookStore.dtos.BookResponse;
 import com.training.bookStore.models.Author;
 import com.training.bookStore.models.Book;
 import com.training.bookStore.repos.AuthorRepo;
 import com.training.bookStore.repos.BookRepo;
-import jakarta.validation.Valid;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import jakarta.validation.Valid;
 
 @Service
 public class BookService {
@@ -36,7 +37,6 @@ public class BookService {
                 .author(author)
                 .build();
         Book savedBook = bookRepo.save(book);
-        assert author != null;
         BookResponse bookResponse =  mapToBookResponse(savedBook);
         return new APIResponse<>(bookResponse,"Book created successfully");
     }
@@ -72,7 +72,6 @@ public class BookService {
     @Transactional
     public APIResponse<Void> deleteBook(String isbn) {
         int rowsAffected = bookRepo.deleteByIsbn(isbn);
-
         if (rowsAffected == 0) {
             throw new RuntimeException("Book not found with ISBN: " + isbn);
         }
